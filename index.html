@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plus and Minus: number guessing game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Plus and Minus</h1>
+  <p class="intro">Guess the computer's 3-digit number before it guesses yours. Digits are 1 to 9, with no repeats.
+    A <span class="pill plus" aria-hidden="true">+</span> means a right digit in the right place.
+    A <span class="pill minus" aria-hidden="true">&minus;</span> means a right digit in the wrong place.</p>
+
+  <section id="setup" aria-labelledby="setup-title">
+    <h2 id="setup-title">Choose your secret number</h2>
+    <form id="setup-form" novalidate>
+      <label for="secret-input">Your secret number</label>
+      <div class="field">
+        <input id="secret-input" type="password" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="3 digits" aria-describedby="setup-error">
+        <button type="submit">Start game</button>
+        <button type="button" id="random-btn" class="secondary">Pick for me</button>
+      </div>
+      <p id="setup-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="game" hidden aria-labelledby="game-title">
+    <h2 id="game-title" class="sr-only">Game board</h2>
+    <p id="my-secret" class="note"></p>
+    <form id="guess-form" novalidate>
+      <label for="guess-input">Your guess</label>
+      <div class="field">
+        <input id="guess-input" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="3 digits" aria-describedby="guess-error">
+        <button type="submit" id="guess-btn">Submit guess</button>
+      </div>
+      <p id="guess-error" class="error" role="alert"></p>
+    </form>
+
+    <div id="result" class="result" role="status" hidden>
+      <p id="result-text"></p>
+      <button type="button" id="again-btn">Play again</button>
+    </div>
+
+    <div class="boards">
+      <section aria-labelledby="you-title">
+        <h3 id="you-title">Your guesses <span id="you-count" class="count">0 attempts</span></h3>
+        <ol id="you-list" class="history"></ol>
+      </section>
+      <section aria-labelledby="cpu-title">
+        <h3 id="cpu-title">Computer's guesses <span id="cpu-count" class="count">0 attempts</span></h3>
+        <ol id="cpu-list" class="history"></ol>
+      </section>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
